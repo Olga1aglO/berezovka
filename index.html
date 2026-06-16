@@ -1,0 +1,542 @@
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Берёзовка Кемпинг | Палатки, тишина и зоосад под Могилёвом</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #fbf8ef;
+        color: #2d3e2b;
+        scroll-behavior: smooth;
+      }
+      :root {
+        --meadow: #7e9f5e;
+        --forest: #2c5a3b;
+        --sand: #e8ddc5;
+        --sun: #f0bc5e;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      /* Header */
+      .header {
+        background: #1e3a2f;
+        color: white;
+        padding: 16px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .header-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .logo h1 {
+        font-size: 1.7rem;
+        letter-spacing: -0.3px;
+      }
+      .logo p {
+        font-size: 0.8rem;
+        opacity: 0.85;
+      }
+      .phone-header a {
+        color: #ffd966;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        background: #2a4b3a;
+        padding: 6px 14px;
+        border-radius: 50px;
+      }
+      .nav {
+        background: #ffffffdd;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #cfddc0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        justify-content: center;
+        padding: 10px 0;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-weight: 500;
+        color: #1f4d2e;
+      }
+      .hero {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2)),
+          url("https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center 30%;
+        padding: 80px 0;
+        text-align: center;
+        color: white;
+      }
+      .hero h2 {
+        font-size: 2.7rem;
+        text-shadow: 0 2px 12px black;
+      }
+      .hero .price-badge {
+        background: #f0bc5e;
+        display: inline-block;
+        padding: 10px 24px;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin: 20px 0;
+        color: #1f3b2c;
+      }
+      .btn {
+        background: #e6ac3c;
+        color: #1f3b2c;
+        padding: 12px 28px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-block;
+        transition: 0.2s;
+      }
+      section {
+        padding: 48px 0;
+        border-bottom: 1px solid #e3dbc8;
+      }
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 28px;
+        display: inline-block;
+        border-left: 6px solid #e0aa4a;
+        padding-left: 18px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+        margin-top: 28px;
+      }
+      .card {
+        background: white;
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        transition: 0.2s;
+      }
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+      .card-content {
+        padding: 20px;
+      }
+      .price-tag {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #2c5a3b;
+      }
+      .old-price {
+        text-decoration: line-through;
+        font-size: 0.9rem;
+        color: gray;
+      }
+      .camp-features {
+        background: #f1ede2;
+        border-radius: 48px;
+        padding: 32px;
+        margin: 20px 0;
+      }
+      .zoo-gallery {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .zoo-card {
+        width: 180px;
+        background: #fff7ea;
+        border-radius: 48px;
+        text-align: center;
+        padding: 16px;
+      }
+      .map-frame {
+        border-radius: 28px;
+        overflow: hidden;
+        height: 280px;
+        margin: 20px 0;
+      }
+      .contact-block {
+        background: #dde8d2;
+        border-radius: 36px;
+        padding: 32px;
+        text-align: center;
+      }
+      footer {
+        background: #1e382b;
+        color: #e2d6bd;
+        text-align: center;
+        padding: 28px;
+      }
+      @media (max-width: 700px) {
+        .hero h2 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-flex">
+        <div class="logo">
+          <h1><i class="fas fa-campground"></i> Берёзовка Кемпинг</h1>
+          <p>палатки • зоосад • 30 км от Могилёва</p>
+        </div>
+        <div class="phone-header">
+          <a href="tel:+375447132375"
+            ><i class="fas fa-phone-alt"></i> +375 (44) 713-23-75</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <div class="nav">
+      <div class="container nav-links">
+        <a href="#about">О кемпинге</a>
+        <a href="#history">История края</a>
+        <a href="#camping">Палатки & цены</a>
+        <a href="#zoo">Зоосад</a>
+        <a href="#location">Как добраться</a>
+        <a href="#contact">Контакты</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <h2>Отдых без лишних трат<br />в окружении берёз и животных</h2>
+        <div class="price-badge">⭐ место под палатку — от 5 BYN/чел/ночь</div>
+        <p>
+          Тишина, костёр, звёзды, козлики и котята. Никаких дорогих домиков —
+          только природа и душевность.
+        </p>
+        <a href="#camping" class="btn" style="margin-top: 16px"
+          >Смотреть цены →</a
+        >
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- О кемпинге -->
+      <section id="about">
+        <h2 class="section-title">🏕️ Что мы предлагаем за небольшие деньги?</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              <strong>Просто, чисто, безопасно.</strong> Мы не строим дорогих
+              коттеджей. Вместо этого — оборудованная поляна для палаток в
+              сосново-берёзовом лесу. Своя палатка — платишь только за место.
+              Нет палатки? Берёшь напрокат.
+            </p>
+            <ul style="margin-top: 16px; margin-left: 20px">
+              <li>
+                <i class="fas fa-tree"></i> 15+ отдельных площадок (до 50
+                человек)
+              </li>
+              <li>
+                <i class="fas fa-fire"></i> Место для костра + дрова (бесплатно)
+              </li>
+              <li><i class="fas fa-toilet"></i> Биотуалеты и умывальники</li>
+              <li>
+                <i class="fas fa-shower"></i> Летний душ (тёплая вода за счёт
+                солнца)
+              </li>
+              <li>
+                <i class="fas fa-plug"></i> Общая зона с розетками и навесом от
+                дождя
+              </li>
+            </ul>
+          </div>
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1532339142463-fd0a8979791a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+              style="
+                width: 100%;
+                border-radius: 32px;
+                height: 200px;
+                object-fit: cover;
+              "
+              alt="палатки в лесу"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- История Вендорож и Берёзовки (кратко) -->
+      <section
+        id="history"
+        style="background: #f6f2e6; border-radius: 48px; padding: 32px 24px"
+      >
+        <h2 class="section-title">📜 Немного истории нашей земли</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 1">
+            <h3><i class="fas fa-church"></i> Вендорож (центр сельсовета)</h3>
+            <p>
+              Основан в 1568 году. Дворянская усадьба, церковь Св. Георгия (XIX
+              век). Название от финно-угорского «вендо» — «чужак».
+            </p>
+          </div>
+          <div style="flex: 1">
+            <h3><i class="fas fa-leaf"></i> Деревня Берёзовка</h3>
+            <p>
+              Небольшое поселение, известное с XIX века. В 2010 году — 49
+              жителей. Сегодня место для тех, кто ищет покой и хочет поддержать
+              сельский туризм.
+            </p>
+            <p>
+              <strong>📍 Координаты:</strong> 53.8042° с.ш., 29.9208° в.д.
+              (высота 170 м)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Цены на палатки, аренду, сравнение -->
+      <section id="camping">
+        <h2 class="section-title">💰 Цены (лето 2026) — честно и доступно</h2>
+        <div class="camp-features">
+          <div class="grid-2" style="margin-bottom: 20px">
+            <div>
+              <h3>🔹 Со своей палаткой</h3>
+              <p>
+                <span class="price-tag">5 BYN</span> / человек за ночь<br />
+                <span class="old-price">обычно 8-10 BYN</span> — экономим на
+                вашем отдыхе
+              </p>
+              <p>Дети до 7 лет — <strong>бесплатно</strong>.</p>
+            </div>
+            <div>
+              <h3>🔹 Аренда палатки (2-местная)</h3>
+              <p>
+                <span class="price-tag">10 BYN</span> / сутки<br />
+                + спальник и коврик — ещё 5 BYN (по желанию)
+              </p>
+            </div>
+            <div>
+              <h3>🔹 Группы от 6 человек</h3>
+              <p>
+                Скидка 20% на все места + бесплатный костровой набор (шампуры,
+                решётка).
+              </p>
+            </div>
+          </div>
+          <hr style="margin: 20px 0; border-color: #cbbd96" />
+          <h3>📊 Сравнение с другими кемпингами области</h3>
+          <table style="width: 100%; border-collapse: collapse">
+            <tr style="background: #e7dcc8">
+              <th>Место</th>
+              <th>Цена за палатку/чел</th>
+              <th>Зоосад</th>
+              <th>Тишина</th>
+            </tr>
+            <tr>
+              <td>«Берёзовка Кемпинг»</td>
+              <td><strong>5 BYN</strong></td>
+              <td>✅ бесплатно</td>
+              <td>✅ полная</td>
+            </tr>
+            <tr>
+              <td>Кемпинг «Лесная сказка» (Могилёвский р-н)</td>
+              <td>10 BYN</td>
+              <td>❌</td>
+              <td>рядом трасса</td>
+            </tr>
+            <tr>
+              <td>Туристическая стоянка «Днепр»</td>
+              <td>8 BYN + регистрация</td>
+              <td>❌</td>
+              <td>средняя</td>
+            </tr>
+          </table>
+          <p style="margin-top: 20px">
+            <i class="fas fa-grin-tongue-squint"></i>
+            <strong>Наша фишка:</strong> животные, которых можно глатить, и
+            реальная деревенская атмосфера без пафоса.
+          </p>
+        </div>
+      </section>
+
+      <!-- ЗООСАД – центральная привлекательная точка -->
+      <section id="zoo">
+        <h2 class="section-title">🐣 Детский зоосад «Пушистики»</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              Кто живёт у нас? Козлики, барашки, куры всех мастей,
+              котики-мурлыки. Дети в восторге — можно покормить, погладить,
+              сфотографироваться.
+              <strong>Вход свободный для всех гостей кемпинга!</strong>
+            </p>
+            <p>
+              <i class="fas fa-heart" style="color: #e08541"></i> Ежедневно с
+              10:00 до 19:00. Корм выдаём бесплатно.
+            </p>
+            <ul>
+              <li>🐐 козлик Тимофей — любит яблоки</li>
+              <li>🐑 барашек Барашек — очень мягкий</li>
+              <li>🐓 курочка Ряба и петух Кузя</li>
+              <li>🐈 коты Васька и Соня — разрешают себя гладить</li>
+            </ul>
+          </div>
+          <div class="zoo-gallery">
+            <img
+              src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              style="
+                border-radius: 32px;
+                width: 100%;
+                max-width: 200px;
+                height: 150px;
+                object-fit: cover;
+              "
+              alt="девочка с барашком"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              style="
+                border-radius: 32px;
+                width: 100%;
+                max-width: 200px;
+                height: 150px;
+                object-fit: cover;
+              "
+              alt="мальчик гладит козлика"
+            />
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 20px;
+            background: #fff1df;
+            border-radius: 40px;
+            padding: 16px;
+            text-align: center;
+          "
+        >
+          📸
+          <strong
+            >Реальные фото наших гостей с животными — в Instagram
+            @berezovka_camping</strong
+          >
+          (дети всегда счастливы!)
+        </div>
+      </section>
+
+      <!-- ГЕОПОЗИЦИЯ + как добраться -->
+      <section id="location">
+        <h2 class="section-title">
+          🗺️ Как добраться из Могилёва до Берёзовки?
+        </h2>
+        <div class="map-frame">
+          <iframe
+            width="100%"
+            height="100%"
+            frameborder="0"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=29.8908%2C53.7842%2C29.9508%2C53.8242&layer=mapnik&marker=53.8042%2C29.9208"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3><i class="fas fa-car"></i> На машине (30 км)</h3>
+            <p>
+              По трассе Могилёв — Бобруйск (М5). Поворот на Вендорож, далее по
+              указателю «Берёзовка 2 км». Асфальт до деревни, затем грунтовая
+              дорога 800 м до кемпинга. Парковка бесплатная.
+            </p>
+          </div>
+          <div>
+            <h3><i class="fas fa-bus"></i> Автобус + пешком</h3>
+            <p>
+              Рейс «Могилёв — Вендорож» (от автовокзала). Далее 2 км пешком или
+              мы заберём за 5 BYN с человека (предварительный звонок).
+            </p>
+            <h3><i class="fas fa-taxi"></i> Такси</h3>
+            <p>Ориентировочно 35-40 BYN от центра Могилёва до места.</p>
+          </div>
+        </div>
+        <p style="margin-top: 16px">
+          <i class="fas fa-map-pin"></i>
+          <strong>Точные координаты для навигатора:</strong> 53.8042, 29.9208.
+          Деревня Берёзовка, Могилёвский район.
+        </p>
+      </section>
+
+      <!-- Контакты -->
+      <section id="contact">
+        <div class="contact-block">
+          <h2>
+            <i class="fas fa-mobile-alt"></i> Свяжитесь с нами — забронируйте
+            место или просто спросите
+          </h2>
+          <p style="font-size: 2rem; margin: 16px 0">
+            <a
+              href="tel:+375447132375"
+              style="color: #2f5e42; text-decoration: none"
+              >+375 (44) 713-23-75</a
+            >
+          </p>
+          <p>
+            <i class="fab fa-whatsapp"></i> WhatsApp / Viber / Telegram<br />
+            <i class="fas fa-clock"></i> Работаем с 9 до 21, но если ночью
+            приедете — созвонимся и встретим.
+          </p>
+          <p>
+            <strong>Адрес:</strong> Могилёвская обл., Могилёвский р-н,
+            Вендорожский с/с, д. Берёзовка, ул. Центральная, 3 (территория
+            кемпинга).
+          </p>
+          <a href="tel:+375447132375" class="btn">Позвонить сейчас</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          <i class="fas fa-campground"></i> Берёзовка Кемпинг — идея недорогого
+          агротуризма. 20 палаточных мест, зоосад и никаких переплат.<br />
+          Приезжайте с палаткой или берите напрокат — будем рады каждому, кто
+          ценит тишину и живое общение с природой.
+        </p>
+        <p style="margin-top: 12px">
+          © 2026 Проект «Берёзовка Агротуризм» | Думаем, что востребовано —
+          всегда можно доработать под запросы гостей
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
